@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-tv-release="2026-11-05-pipeline-ally-v6">
+<html lang="en" data-tv-release="2026-11-13-adato-review-v7">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=1920"/>
@@ -178,10 +178,10 @@
   <!-- STATS -->
   <div class="stats-row" style="grid-template-columns:repeat(6,1fr)">
     <div class="stat-card">
-      <div class="stat-big" style="color:#22c55e">80</div>
+      <div class="stat-big" style="color:#22c55e">81</div>
       <div>
         <div class="stat-title">Projects Delivered</div>
-        <div class="stat-year" style="color:#22c55e">27 closed this year</div>
+        <div class="stat-year" style="color:#22c55e">28 closed this year</div>
         <div class="stat-sub">all time</div>
       </div>
     </div>
@@ -214,7 +214,7 @@
       </div>
     </div>
     <div class="stat-card">
-      <div class="stat-big" style="color:#f59e0b">5</div>
+      <div class="stat-big" style="color:#f59e0b">6</div>
       <div>
         <div class="stat-title">5-Star Reviews</div>
         <div class="stars">
@@ -235,7 +235,7 @@
 
       <!-- ACTIVE PROJECTS -->
       <div class="card" style="flex:0 0 auto">
-        <div class="section-label" style="display:flex;justify-content:space-between;align-items:center">Active Projects<span style="font-size:11px;letter-spacing:0;text-transform:none;color:#94a3b8">Adato / Udall updated Nov 5 · Other project details carried forward</span></div>
+        <div class="section-label" style="display:flex;justify-content:space-between;align-items:center">Active Projects<span style="font-size:11px;letter-spacing:0;text-transform:none;color:#94a3b8">Adato completed Nov 13 update · Other project details carried forward</span></div>
         <table>
           <thead><tr>
             <th>Project</th><th>PM</th><th>Phase</th>
@@ -308,7 +308,7 @@
       <div class="card" style="border-color:rgba(34,197,94,0.25);background:rgba(34,197,94,0.05);flex:0 0 auto;">
         <div class="section-label" style="color:#22c55e">
           <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:10px;box-shadow:0 0 8px #22c55e;vertical-align:middle"></span>
-          Big Wins — Nov 5
+          Big Wins — Nov 13
         </div>
         <div id="big-wins"></div>
       </div>
@@ -331,7 +331,7 @@
 </div>
 <script>
 (() => {
-const RELEASE="2026-11-05-pipeline-ally-v6";
+const RELEASE="2026-11-13-adato-review-v7";
 if(document.documentElement.dataset.tvRelease !== RELEASE){
   window.location.reload();
   return;
@@ -435,18 +435,6 @@ const PROJECTS=[
     "status": "pre-con",
     "phase": "Approved · starts Nov 9 · approx. 2 months",
     "targetConfirmed": false
-  },
-  {
-    "name": "Adato — 3517 Camino del Rio",
-    "pm": "Diego",
-    "start": "11/05",
-    "close": "11/08",
-    "originalClose": null,
-    "originalCloseDate": null,
-    "closeDate": "2026-11-08",
-    "status": "active",
-    "phase": "Started Nov 5 · target Nov 8",
-    "targetConfirmed": true
   }
 ];
 
@@ -525,6 +513,8 @@ const PIPELINE=[
   {
     "name": "Dan & Victoria",
     "description": "BBQ",
+    "status": "Phase pricing in progress",
+    "showStage": true,
     "value": "$100K",
     "winPct": 50,
     "estimatedValue": true
@@ -553,7 +543,8 @@ const PIPELINE=[
 ];
 
 const BIG_WINS=[
-  "Adato: started Nov 5 · PM Diego.",
+  "Adato: completed · awaiting final payment.",
+  "Another five-star review for Statera!",
   "Becker: permit issued.",
   "Fifth: drain inspection passed.",
   "Silver Oak: laundry relocation completed."
@@ -568,15 +559,19 @@ const RED_FLAGS=[
 const WATCHLIST=[
   {
     "project": "Udall",
-    "note": "Appliances expected Nov 6; coordinate trees and turf for Nov 20 target."
+    "note": "Confirm refrigerator fit and replacement delivery; coordinate Nov 20 closeout."
   },
   {
     "project": "Becker",
-    "note": "Confirm fire-door rating, revised price and lead time."
+    "note": "Confirm fixture compatibility, availability and delivery."
   },
   {
     "project": "C117",
     "note": "Confirm building restrictions and start-date approval."
+  },
+  {
+    "project": "Fifth",
+    "note": "Confirm fireplace work date and remaining scope."
   }
 ];
 
