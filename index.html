@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-tv-release="2026-12-14-pipeline-watchlist">
+<html lang="en" data-tv-release="2026-12-14-restore-cold-leads">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=1920"/>
@@ -290,7 +290,7 @@
             <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#a78bfa;margin-right:10px;vertical-align:middle"></span>
             This Month
           </div>
-          <div class="monthly-cold-grid"><div id="monthly-priorities"></div><div class="cold-panel"><div class="cold-heading">Cold Leads</div><div id="cold-leads"></div></div></div>
+          <div class="monthly-cold-grid"><div id="monthly-priorities"></div><div class="cold-panel"><div class="cold-heading">Cold Leads <span>Keep in touch</span></div><div id="cold-leads"></div></div></div>
         </div>
       </div>
 
@@ -331,7 +331,7 @@
 </div>
 <script>
 (() => {
-const RELEASE="2026-12-14-pipeline-watchlist";
+const RELEASE="2026-12-14-restore-cold-leads";
 if(document.documentElement.dataset.tvRelease !== RELEASE){
   window.location.reload();
   return;
@@ -574,7 +574,52 @@ const MONTHLY=[
   "Reschedule warehouse/office inventory with Liat."
 ];
 
-const COLD_LEADS=[];
+const COLD_LEADS=[
+  {
+    "name": "Via Cangrejo",
+    "pm": "Eitan / Victor",
+    "description": "Patio Remodel",
+    "status": "Keep in touch",
+    "value": "$120K",
+    "confidence": "Cold",
+    "winPct": 40
+  },
+  {
+    "name": "Eric Clad",
+    "pm": "Eitan",
+    "description": "New Warehouse",
+    "status": "Keep in touch",
+    "value": "TBD",
+    "confidence": "Cold",
+    "winPct": 20
+  },
+  {
+    "name": "Mustang Ridge",
+    "pm": "Eitan",
+    "description": "Windows + Doors",
+    "status": "Keep in touch",
+    "value": "$70K",
+    "confidence": "Cold",
+    "winPct": 45
+  },
+  {
+    "name": "1102 La Jolla Rancho",
+    "pm": "Eitan",
+    "description": "House Remodel",
+    "status": "Keep in touch",
+    "value": "TBD",
+    "confidence": "Cold",
+    "winPct": 40
+  },
+  {
+    "name": "Todd Kirschen",
+    "description": "Second floor · On hold",
+    "status": "On hold",
+    "value": "$62K",
+    "confidence": "Cold",
+    "estimatedValue": true
+  }
+];
 
 const VALUES=["Details Matter.","People Matter.","Results Matter."];
 
@@ -733,7 +778,7 @@ document.getElementById('watchlist').innerHTML=WATCHLIST.map((w,i)=>
   </div>`
 ).join('');
 
-document.getElementById('cold-leads').innerHTML=COLD_LEADS.length===0 ? '<div class="cold-item"><span class="cold-scope">No cold leads</span></div>' : COLD_LEADS.map(p=>`<div class="cold-item"><div><div class="cold-name">${p.name}</div><div class="cold-scope">${p.description}</div></div><span class="cold-value">${p.value}</span></div>`).join('');
+document.getElementById('cold-leads').innerHTML=COLD_LEADS.map(p=>`<div class="cold-item"><div><div class="cold-name">${p.name}</div><div class="cold-scope">${p.description}</div></div><span class="cold-value">${p.value}</span></div>`).join('');
 
 // ── THIS MONTH ───────────────────────────────────────────────
 document.getElementById('monthly-priorities').innerHTML=MONTHLY.map(item=>
