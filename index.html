@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-tv-release="2026-11-30-project-refresh">
+<html lang="en" data-tv-release="2026-12-14-pipeline-watchlist">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=1920"/>
@@ -290,7 +290,7 @@
             <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#a78bfa;margin-right:10px;vertical-align:middle"></span>
             This Month
           </div>
-          <div class="monthly-cold-grid"><div id="monthly-priorities"></div><div class="cold-panel"><div class="cold-heading">Cold Leads <span>Keep in touch</span></div><div id="cold-leads"></div></div></div>
+          <div class="monthly-cold-grid"><div id="monthly-priorities"></div><div class="cold-panel"><div class="cold-heading">Cold Leads</div><div id="cold-leads"></div></div></div>
         </div>
       </div>
 
@@ -331,7 +331,7 @@
 </div>
 <script>
 (() => {
-const RELEASE="2026-11-30-project-refresh";
+const RELEASE="2026-12-14-pipeline-watchlist";
 if(document.documentElement.dataset.tvRelease !== RELEASE){
   window.location.reload();
   return;
@@ -493,7 +493,7 @@ const PIPELINE=[
     "name": "Karen / Jason",
     "description": "Medical office",
     "value": "$73,500",
-    "winPct": 90,
+    "winPct": 99,
     "estimatedValue": true,
     "confidence": "Hot"
   },
@@ -501,7 +501,7 @@ const PIPELINE=[
     "name": "Lindsey Ascolani",
     "description": "BBQ",
     "value": "$100K",
-    "winPct": 60,
+    "winPct": 99,
     "estimatedValue": true,
     "confidence": "Hot"
   },
@@ -515,17 +515,10 @@ const PIPELINE=[
     "estimatedValue": true
   },
   {
-    "name": "Carlos & Paola",
-    "description": "New carpentry",
-    "value": "$30K",
-    "winPct": 75,
-    "estimatedValue": true
-  },
-  {
     "name": "Qnity",
     "description": "Project",
     "value": "$168K",
-    "winPct": 70,
+    "winPct": 99,
     "estimatedValue": true,
     "confidence": "Hot"
   },
@@ -539,7 +532,7 @@ const PIPELINE=[
 ];
 
 const BIG_WINS=[
-  "C117: insurance cleared · contract under review.",
+  "C117: Statera signed · sent to JLL.",
   "920 Coronado: final payment received.",
   "Adato: completed · awaiting final payment.",
   "Another five-star review for Statera!",
@@ -548,22 +541,26 @@ const BIG_WINS=[
 
 const RED_FLAGS=[
   {
-    "project": "JobTread up to date?"
+    "project": "JobTread: verify missing field logs"
   }
 ];
 
 const WATCHLIST=[
   {
+    "project": "C117",
+    "note": "Await countersignature and written clearance before mobilizing."
+  },
+  {
     "project": "Udall",
-    "note": "Stair trim delivery booked Dec 1 · final inspections targeted Dec 9–11."
+    "note": "Confirm final inspection results and mailbox activation."
   },
   {
     "project": "Becker",
-    "note": "Kitchen sink at office · confirm site delivery and install."
+    "note": "Confirm fixture options and MSI tile pickup."
   },
   {
     "project": "Silver Oak",
-    "note": "Electrical, plumbing and framing inspections targeted Dec 7–8."
+    "note": "Confirm sprinkler scope and roof protection."
   },
   {
     "project": "Fifth",
@@ -577,52 +574,7 @@ const MONTHLY=[
   "Reschedule warehouse/office inventory with Liat."
 ];
 
-const COLD_LEADS=[
-  {
-    "name": "Via Cangrejo",
-    "pm": "Eitan / Victor",
-    "description": "Patio Remodel",
-    "status": "Keep in touch",
-    "value": "$120K",
-    "confidence": "Cold",
-    "winPct": 40
-  },
-  {
-    "name": "Eric Clad",
-    "pm": "Eitan",
-    "description": "New Warehouse",
-    "status": "Keep in touch",
-    "value": "TBD",
-    "confidence": "Cold",
-    "winPct": 20
-  },
-  {
-    "name": "Mustang Ridge",
-    "pm": "Eitan",
-    "description": "Windows + Doors",
-    "status": "Keep in touch",
-    "value": "$70K",
-    "confidence": "Cold",
-    "winPct": 45
-  },
-  {
-    "name": "1102 La Jolla Rancho",
-    "pm": "Eitan",
-    "description": "House Remodel",
-    "status": "Keep in touch",
-    "value": "TBD",
-    "confidence": "Cold",
-    "winPct": 40
-  },
-  {
-    "name": "Todd Kirschen",
-    "description": "Second floor · On hold",
-    "status": "On hold",
-    "value": "$62K",
-    "confidence": "Cold",
-    "estimatedValue": true
-  }
-];
+const COLD_LEADS=[];
 
 const VALUES=["Details Matter.","People Matter.","Results Matter."];
 
@@ -781,7 +733,7 @@ document.getElementById('watchlist').innerHTML=WATCHLIST.map((w,i)=>
   </div>`
 ).join('');
 
-document.getElementById('cold-leads').innerHTML=COLD_LEADS.map(p=>`<div class="cold-item"><div><div class="cold-name">${p.name}</div><div class="cold-scope">${p.description}</div></div><span class="cold-value">${p.value}</span></div>`).join('');
+document.getElementById('cold-leads').innerHTML=COLD_LEADS.length===0 ? '<div class="cold-item"><span class="cold-scope">No cold leads</span></div>' : COLD_LEADS.map(p=>`<div class="cold-item"><div><div class="cold-name">${p.name}</div><div class="cold-scope">${p.description}</div></div><span class="cold-value">${p.value}</span></div>`).join('');
 
 // ── THIS MONTH ───────────────────────────────────────────────
 document.getElementById('monthly-priorities').innerHTML=MONTHLY.map(item=>
